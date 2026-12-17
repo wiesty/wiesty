@@ -10,11 +10,12 @@ import { tenbyte, tenbyteMotion } from './tenbyte.ts'
 const introduction = 'I build software, systems, and companies.'
 const details = [
   ['role', 'Founder & CEO at Tenbyte'],
-  ['degree', 'B.Sc. CS & Design · HM'],
   ['age', '25'],
   ['based in', 'Munich, Germany'],
+  ['degree', 'B.Sc. CS & Design · HM'],
+  ['currently', 'M.Sc. Cloud Applications und Security Engineering · THI'],
 ]
-export const aboutSummary = ['About me', introduction, ...details.map(([, value]) => value)].join(' · ')
+export const aboutSummary = ['About me', introduction, ...details.map(([label, value]) => label + ' ' + value)].join(' · ')
 
 // Pixel grid sampled from the Munich skyline in the original profile header.
 const skyline = readFileSync('src/munich.txt', 'utf8').trim().split('\n')
@@ -37,7 +38,7 @@ export function about(theme: Theme) {
     return motion(rect(31, y - 34, 2, 24, blue, 0) + rect(26, y - 12, 12, 12, blue)
       + text(56, y, label, 17, theme.link, 600) + text(167, y, value, 18), 'reveal', .3 + i * .3, 12)
   })
-  return svg(theme, aboutSummary, width, 246,
+  return svg(theme, aboutSummary, width, 114 + details.length * 33,
     heading(theme, 'about me', 'whoami') + headline + rows.join('\n') + munich(theme))
 }
 

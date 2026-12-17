@@ -17,15 +17,20 @@ function face(theme: Theme, random: () => number) {
        '#006ce4',blue,'#208dff','#3b9eff','#58afff','#75beff','#98cfff','#c1e4ff']
     : ['#001d4c','#002459','#002d6b','#003581','#003f96','#004aaf','#0056c1','#0063db',
        '#006ff2',blue,'#1b88fc','#3496fe','#52a4fa','#6ab2fc','#84c2ff','#acd5ff']
-  const groups = range(40).map(() => '')
+  // One stroked path per shade and animation phase keeps the individual pixels compact.
+  const groups = range(24).map(() => tones.map(() => ''))
   portrait.forEach((row, y) => [...row].forEach((value, x) => {
     if (value === '.') return
-    const tone = parseInt(value, 16)
-    const shade = y > 40 && tone > 10 ? tone - 3 : tone
-    groups[Math.floor(random() * groups.length)] += rect(26 + x * 5, 15 + y * 5, 4.55, 4.55, tones[shade], .8)
+    const phase = Math.floor(random() * groups.length)
+    groups[phase][parseInt(value, 16)] += `M${x * 10} ${y * 10 + 5}h9`
   }))
+
+  const pixels = groups.map((group, i) => {
+    const paths = group.map((d, shade) => d ? `<path stroke="${tones[shade]}" d="${d}"/>` : '').join('')
+    return motion(paths, 'pixel', i * .055, 12)
+  }).join('\n')
   return rect(12, 12, 286, 263, theme.base, 10)
-    + groups.map((group, i) => motion(group, 'pixel', i * .033, 12)).join('\n')
+    + `<g transform="translate(27 19) scale(.4)" fill="none" stroke-width="9">${pixels}</g>`
 }
 
 function wordmark(theme: Theme, random: () => number) {

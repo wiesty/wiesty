@@ -10,7 +10,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/about.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/light/about.svg">
-  <img src="./assets/dark/about.svg" width="100%" alt="About me · I build software, systems, and companies. · Founder &amp; CEO at Tenbyte · B.Sc. CS &amp; Design · HM · 25 · Munich, Germany">
+  <img src="./assets/dark/about.svg" width="100%" alt="About me · I build software, systems, and companies. · role Founder &amp; CEO at Tenbyte · age 25 · based in Munich, Germany · degree B.Sc. CS &amp; Design · HM · currently M.Sc. Cloud Applications und Security Engineering · THI">
 </picture>
 </p>
 
