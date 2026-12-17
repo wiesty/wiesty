@@ -12,8 +12,8 @@ const details = [
   ['role', 'Founder & CEO at Tenbyte'],
   ['age', '25'],
   ['based in', 'Munich, Germany'],
-  ['degree', 'B.Sc. CS & Design · HM'],
-  ['currently', 'M.Sc. Cloud Applications und Security Engineering · THI'],
+  ['degree', 'B.Sc. Computer Science & Design · HM'],
+  ['currently', 'M.Sc. Cloud Applications & Security Engineering · THI'],
 ]
 export const aboutSummary = ['About me', introduction, ...details.map(([label, value]) => label + ' ' + value)].join(' · ')
 
