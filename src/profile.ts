@@ -5,6 +5,7 @@ import {
   siReact, siTypescript, siVmware,
 } from 'simple-icons'
 import { blue, dark, heading, motion, range, rect, svg, text, width, type Theme } from './svg.ts'
+import { tenbyte, tenbyteMotion } from './tenbyte.ts'
 
 const introduction = 'I build software, systems, and companies.'
 const details = [
@@ -70,15 +71,17 @@ export function stack(theme: Theme) {
 
 export const contacts = [
   ['Instagram', 'https://www.instagram.com/wiestyy/', siInstagram.path],
+  ['Tenbyte', 'https://tenbyte.de'],
   ['GitHub', 'https://github.com/wiesty', siGithub.path],
-  ['Tenbyte', 'https://tenbyte.de', 'M4 5L9 0 21 12 9 24 4 19 11 12Z'],
-  ['wiesty.de', 'https://wiesty.de', 'M10 3H21V14H18V8L8 18 6 16 16 6H10Z M3 6H7V9H6V18H15V17H18V21H3Z'],
 ] as const
 
 export function contact(theme: Theme, i: number) {
   const [name, , path] = contacts[i]
-  const x = Math.round((228 - name.length * 11 - 36) / 2)
-  const color = [theme === dark ? '#fb6295' : '#c11755', theme.text, blue, theme.link][i]
+  const badgeWidth = 312
+  if (name === 'Tenbyte') return svg(theme, name, badgeWidth, 68, tenbyte(theme), tenbyteMotion)
+
+  const x = Math.round((badgeWidth - name.length * 11 - 36) / 2)
+  const color = name === 'GitHub' ? theme.text : theme === dark ? '#fb6295' : '#c11755'
   const underline = range(name.length * 2).map(n => motion(rect(x + 36 + n * 5.5, 47, 4, 2, blue, .5), 'reveal', i * .3 + n * .055, 4)).join('')
-  return svg(theme, name, 228, 68, icon(path, x, 20, 24, color) + text(x + 36, 39, name, 18, theme.text, 700) + underline)
+  return svg(theme, name, badgeWidth, 68, icon(path, x, 20, 24, color) + text(x + 36, 39, name, 18, theme.text, 700) + underline)
 }

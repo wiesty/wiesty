@@ -18,10 +18,10 @@ function asset(name: string, render: (theme: Theme) => string, alt: string, size
   <source media="(prefers-color-scheme: light)" srcset="${base}/light/${name}.svg">
   <img src="${base}/dark/${name}.svg" width="${size}%" alt="${escape(alt)}">
 </picture>`
-  return href ? `<a href="${href}">${image}</a>` : image
+  return href ? `<a href="${href}">${image.replace(/>\s+</g, '><')}</a>` : image
 }
 
-const links = contacts.map(([name, href], i) => asset('link-' + name, t => contact(t, i), name, 24, href))
+const links = contacts.map(([name, href], i) => asset('link-' + name, t => contact(t, i), name, 32, href))
 const sections = [
   asset('hero', hero, 'WIESTY · Bastian, CEO @tenbyte in Munich · Software, infrastructure and product design'),
   asset('about', about, aboutSummary),
