@@ -30,6 +30,7 @@ test('calendar matches tooltip IDs, orders dates and rejects missing data', () =
     `<tool-tip for="contribution-day-${i}">${count ? '1 contribution' : 'No contributions'} on January</tool-tip>`)
   const html = header + cells.reverse().join('') + tips.join('')
   assert.deepEqual(calendar(html), all)
-  assert.throws(() => calendar(html.replace('1 contribution on', 'No contributions on')), /Incomplete/)
+  assert.throws(() => calendar(html.replace('1 contribution on', 'No contributions on')), /daily counts sum to 0/)
+  assert.throws(() => calendar(html.replace('2026-01-02', '2026-01-03')), /not consecutive/)
   assert.throws(() => calendar(html.replace(tips[0], '')), /Missing/)
 })

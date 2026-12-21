@@ -14,9 +14,19 @@ export function calendar(html: string): Day[] {
       return { date, count, level: Number(level) }
     },
   ).sort((a, b) => a.date.localeCompare(b.date))
+  if (days.length < 365) {
+    throw new Error(`Incomplete GitHub calendar: received ${days.length} days`)
+  }
+  for (let i = 1; i < days.length; i++) {
+    if (Date.parse(days[i].date) - Date.parse(days[i - 1].date) !== 86_400_000) {
+      throw new Error(`Incomplete GitHub calendar: dates are not consecutive at ${days[i].date}`)
+    }
+  }
   const total = html.match(/id="js-contribution-activity-description"[^>]*>\s*([\d,]+)/)?.[1]
-  if (days.length < 365 || days.reduce((sum, d) => sum + d.count, 0) !== Number(total?.replaceAll(',', ''))) {
-    throw new Error('Incomplete GitHub calendar. Keeping the last successful snapshot.')
+  if (!total) throw new Error('Incomplete GitHub calendar: missing contribution total')
+  const sum = days.reduce((count, day) => count + day.count, 0)
+  if (sum !== Number(total.replaceAll(',', ''))) {
+    throw new Error(`Incomplete GitHub calendar: daily counts sum to ${sum}, GitHub reports ${total}`)
   }
   return days
 }
