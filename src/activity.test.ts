@@ -21,16 +21,18 @@ test('the language grid uses exactly 100 squares, including smaller languages', 
   assert.deepEqual(result.at(-1), { name: 'Other', percent: 6 })
 })
 
-test('calendar matches tooltip IDs, orders dates and rejects missing data', () => {
-  const all = days(1, ...Array(364).fill(0))
-  const header = '<h2 id="js-contribution-activity-description">1 contribution</h2>'
+test('calendar accepts a complete grid when the headline differs and rejects missing dates', () => {
+  const all = days(1, ...Array(365).fill(0))
+  const header = `<h2 id="js-contribution-activity-description">2 contributions</h2>
+    <div data-from="2026-01-01 00:00:00 UTC" data-to="2027-01-01 23:59:59 UTC">`
   const cells = all.map(({ date, level }, i) =>
     `<td data-date="${date}" id="contribution-day-${i}" data-level="${level}"></td>`)
   const tips = all.map(({ count }, i) =>
     `<tool-tip for="contribution-day-${i}">${count ? '1 contribution' : 'No contributions'} on January</tool-tip>`)
-  const html = header + cells.reverse().join('') + tips.join('')
+  const html = header + cells.toReversed().join('') + tips.join('') + '</div>'
   assert.deepEqual(calendar(html), all)
-  assert.throws(() => calendar(html.replace('1 contribution on', 'No contributions on')), /daily counts sum to 0/)
+  assert.throws(() => calendar(html.replace(cells[0], '')), /declared range/)
+  assert.throws(() => calendar(html.replace(cells.at(-1)!, '')), /declared range/)
   assert.throws(() => calendar(html.replace('2026-01-02', '2026-01-03')), /not consecutive/)
   assert.throws(() => calendar(html.replace(tips[0], '')), /Missing/)
 })

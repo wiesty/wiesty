@@ -7,6 +7,7 @@ const contributions = days.reduce((sum, day) => sum + day.count, 0)
 const total = number(contributions)
 
 export function stats(theme: Theme) {
+  const updated = data.updatedAt.slice(0, 16).replace('T', ' ') + ' UTC'
   const max = Math.max(...Object.values(data.stats))
   const bars = Object.entries(data.stats).map(([label, count], i) => {
     const x = 68 + i * 95
@@ -33,7 +34,8 @@ export function stats(theme: Theme) {
     return legend + cells.join('')
   })
   return svg(theme, 'Public GitHub activity and languages by code size', width, 254,
-    rect(.5, .5, 514, 253, theme.panel, 16, theme.border) + heading(theme, 'stats') + bars.join('\n')
+    rect(.5, .5, 514, 253, theme.panel, 16, theme.border)
+    + heading(theme, 'stats', 'public · ' + updated) + bars.join('\n')
     + rect(530.5, .5, 429, 253, theme.panel, 16, theme.border) + heading(theme, 'languages', '', 557)
     + chart.join('\n'), '', false)
 }

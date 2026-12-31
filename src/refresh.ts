@@ -64,6 +64,7 @@ const commits = github('search/commits?q=author:wiesty+is:public&per_page=1')
 if (commits.incomplete_results) throw new Error('Incomplete commit search')
 const days = await publicCalendar()
 const snapshot = {
+  updatedAt: new Date().toISOString(),
   stats: { commits: commits.total_count, PRs: prs.issueCount, issues: issues.issueCount, stars, repos: repos.totalCount },
   languages: languages(bytes),
   days,

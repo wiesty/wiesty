@@ -22,11 +22,12 @@ export function calendar(html: string): Day[] {
       throw new Error(`Incomplete GitHub calendar: dates are not consecutive at ${days[i].date}`)
     }
   }
-  const total = html.match(/id="js-contribution-activity-description"[^>]*>\s*([\d,]+)/)?.[1]
-  if (!total) throw new Error('Incomplete GitHub calendar: missing contribution total')
-  const sum = days.reduce((count, day) => count + day.count, 0)
-  if (sum !== Number(total.replaceAll(',', ''))) {
-    throw new Error(`Incomplete GitHub calendar: daily counts sum to ${sum}, GitHub reports ${total}`)
+  // GitHub's headline can differ from the sum of a complete calendar grid.
+  // Validate the actual grid against its declared bounds and use its daily counts.
+  const first = html.match(/data-from="([\d-]+) /)?.[1]
+  const last = html.match(/data-to="([\d-]+) /)?.[1]
+  if (days[0].date !== first || days.at(-1)!.date !== last) {
+    throw new Error('Incomplete GitHub calendar: dates do not cover the declared range')
   }
   return days
 }
