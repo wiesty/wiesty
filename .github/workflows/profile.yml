@@ -49,15 +49,21 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}dark/stats.svg
     steps:
-      - id: deploy
-        uses: actions/deploy-pages@v5.0.1
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
+      - name: Identify changed images before deployment
+        id: compare
+        run: node src/cache.ts --compare
+        env:
+          PROFILE_IMAGES: ${{ needs.build.outputs.images }}
+      - id: deploy
+        uses: actions/deploy-pages@v5.0.1
       - name: Refresh stale GitHub profile images
         run: node src/cache.ts
         env:
           PROFILE_IMAGES: ${{ needs.build.outputs.images }}
+          CHANGED_IMAGES: ${{ steps.compare.outputs.changed }}
